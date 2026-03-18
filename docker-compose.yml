@@ -3,7 +3,7 @@ version: '3.8'
 services:
   # PostgreSQL with pgvector extension
   postgres:
-    image: pgvector/pgvector:0.7.0-pg16
+    image: pgvector/pgvector:pg17
     container_name: fantasia-postgres
     environment:
       POSTGRES_USER: usuario
