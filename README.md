@@ -114,6 +114,37 @@ The `docker-compose.yml` is configured with the following default credentials (m
 
 RabbitMQ Management UI is available at: http://localhost:15672 (user: guest, password: guest)
 
+### Build and run the FANTASIA annotation image
+
+1. Build docker iamge
+
+```bash
+docker build -t fantasia:latest .
+```
+
+2. Initialize database
+
+```bash
+docker run --rm \
+  --network host \
+  -v "$PWD/fantasia:/app/fantasia" \
+  -v "$HOME/fantasia:/root/fantasia" \
+  fantasia:latest \
+  initialize --config /app/fantasia/config.yaml
+```
+
+3. Run annotation pipeline
+
+```bash
+docker run --rm \
+  --network host \
+  -v "$PWD/fantasia:/app/fantasia" \
+  -v "$PWD/data_sample:/app/data_sample" \
+  -v "$HOME/fantasia:/root/fantasia" \
+  fantasia:latest \
+  run --config /app/fantasia/config.yaml
+```
+
 ### Troubleshooting
 
 **Connection refused error**:
